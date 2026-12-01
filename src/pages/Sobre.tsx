@@ -85,8 +85,10 @@ export default function Sobre() {
               Rio de Janeiro · +15 anos
             </span>
           </div>
-          <h1 className="pp-title ed-display">Nei Girão</h1>
-          <div className="pp-role">Product Manager · Observabilidade & Produtos Digitais</div>
+          <h1 className="pp-title ed-display">
+            {settings.cover_name?.trim() || 'Nei Girão'}
+            <span className="pp-role block"> — {settings.profile_descriptor?.trim() || 'Product Leader em Observabilidade e Produtos Digitais'}</span>
+          </h1>
         </div>
       </section>
 
@@ -239,9 +241,9 @@ export default function Sobre() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Vamos <em>conversar</em>?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <Link to="/contato" className="pp-btn pp-btn-pri">Entrar em contato</Link>
               <a href={cvUrl} download className="pp-btn pp-btn-sec">Baixar CV</a>

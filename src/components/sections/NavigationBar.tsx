@@ -51,6 +51,7 @@ export function NavigationBar({
               {menuItems.map((item) => (
                 <button
                   key={item.id}
+                  aria-label={item.label?.trim() || `Ir para ${item.id}`}
                   onClick={() => scrollToSection(item.id)}
                   className={`text-sm font-medium transition-all duration-200 hover:text-secondary ${
                     activeSection === item.id
@@ -76,7 +77,7 @@ export function NavigationBar({
             {/* Mobile menu */}
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>
@@ -90,6 +91,7 @@ export function NavigationBar({
                   {menuItems.map((item) => (
                     <button
                       key={item.id}
+                      aria-label={item.label?.trim() || `Ir para ${item.id}`}
                       onClick={() => scrollToSection(item.id)}
                       className={`text-left text-lg font-medium transition-colors hover:text-secondary py-2 ${
                         activeSection === item.id

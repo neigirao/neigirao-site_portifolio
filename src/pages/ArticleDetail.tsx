@@ -17,7 +17,7 @@ function RelatedArticles({ currentArticle }: { currentArticle: DbArticle }) {
     .filter((a) => a.id !== currentArticle.id)
     .map((a) => ({
       ...a,
-      score: (a.tags || []).filter((t) => currentArticle.tags!.includes(t)).length,
+      score: (a.tags || []).filter((t) => currentArticle.tags?.includes(t)).length,
     }))
     .filter((a) => a.score > 0)
     .sort((a, b) => b.score - a.score)
@@ -159,7 +159,7 @@ export default function ArticleDetail() {
               </>
             )}
           </div>
-          <h1 className="pp-title ed-display">{article.title}</h1>
+          <h1 className="pp-title ed-display">{article.title?.trim() || `Artigo sobre ${article.tags?.[0]?.trim() || 'produtos digitais'}`}</h1>
           {article.excerpt && (
             <div className="pp-role">{article.excerpt}</div>
           )}
@@ -236,6 +236,7 @@ export default function ArticleDetail() {
                 <SafeHTML
                   html={article.content}
                   className="pp-prose"
+                  headingBase={1}
                 />
               </div>
 
@@ -250,9 +251,9 @@ export default function ArticleDetail() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Gostou deste <em>artigo</em>?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <button className="pp-btn pp-btn-pri" onClick={() => navigate('/artigos')}>
                 Ver mais artigos

@@ -109,10 +109,10 @@ export default function ProjectDetail() {
             {project.brand && project.highlight_metric && <span className="pp-brand-sep">·</span>}
             {project.highlight_metric && <span style={{ color: 'var(--ed-muted)' }}>{project.highlight_metric}</span>}
           </div>
-          <h1 className="pp-title ed-display">{project.title}</h1>
-          {project.project_subtitle && (
-            <div className="pp-role">{project.project_subtitle}</div>
-          )}
+          <h1 className="pp-title ed-display">
+            {project.title?.trim() || 'Projeto de produto digital'}
+            <span className="pp-role block"> — {project.project_subtitle?.trim() || `Projeto${project.brand?.trim() ? ` ${project.brand.trim()}` : ' de produto digital'}${project.tags?.[0]?.trim() ? ` · ${project.tags[0].trim()}` : ''}`}</span>
+          </h1>
         </div>
       </section>
 
@@ -249,9 +249,9 @@ export default function ProjectDetail() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Quer conversar sobre <em>este projeto</em>?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <a
                 className="pp-btn pp-btn-pri"

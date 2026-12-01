@@ -81,7 +81,7 @@ export function StandaloneNavbar() {
             {/* Mobile menu */}
             <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Abrir menu">
                   <Menu className="w-6 h-6" />
                 </Button>
               </SheetTrigger>

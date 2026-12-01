@@ -326,6 +326,7 @@ export function SiteSettingsManager() {
           <TextField k="hero_location" label="Localização (dir.)" placeholder="Rio de Janeiro, Brasil" local={local} set={set} />
         </div>
         <TextField k="cover_name" label="Nome em destaque" placeholder="Nei Girão" local={local} set={set} />
+        <TextField k="profile_descriptor" label="Descrição profissional (título da capa e Sobre)" placeholder="Product Leader em Observabilidade e Produtos Digitais" local={local} set={set} />
         <TextField k="hero_headline" label="Headline (frase central)" placeholder="Lidero produtos digitais que entregam resultado mensurável." local={local} set={set} />
         <div className="grid grid-cols-2 gap-3">
           <TextField k="hero_years" label="Stat — anos" placeholder="15+" local={local} set={set} />

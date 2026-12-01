@@ -14,13 +14,14 @@ export function CoverSection() {
 
   const issueLeft = settings.cover_issue_left || "Perfil № 01";
   const issueCenter = settings.cover_issue_center || "— Um Product Leader, em quinze anos —";
-  const coverName = settings.cover_name || "Nei Girão";
+  const coverName = settings.cover_name?.trim() || "Nei Girão";
+  const descriptor = settings.profile_descriptor?.trim() || "Product Leader em Observabilidade e Produtos Digitais";
   const yearsLabel = settings.cover_stat_years_label || "anos";
   const companiesLabel = settings.cover_stat_companies_label || "companhias";
   const emailPrefix = settings.cover_email_prefix || "Para conversar, escreva para";
-  const btnPrimary = settings.cover_btn_primary || "Falar comigo";
-  const btnSecondary = settings.cover_btn_secondary || "Baixar CV (.pdf)";
-  const btnLinkedin = settings.cover_btn_linkedin || "LinkedIn ↗";
+  const btnPrimary = settings.cover_btn_primary?.trim() || "Falar comigo";
+  const btnSecondary = settings.cover_btn_secondary?.trim() || "Baixar CV (.pdf)";
+  const btnLinkedin = settings.cover_btn_linkedin?.trim() || "LinkedIn ↗";
 
   return (
     <section className="ed-cover">
@@ -31,7 +32,10 @@ export function CoverSection() {
           <span>{location}</span>
         </div>
 
-        <h1 className="ed-name">{coverName}</h1>
+        <h1 className="ed-name">
+          {coverName}
+          <span className="ed-profile-descriptor"> — {descriptor}</span>
+        </h1>
 
         <div className="ed-deck-line">
           <div className="stat">

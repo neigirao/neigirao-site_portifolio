@@ -109,8 +109,10 @@ export default function ExperienceDetail() {
               {experience.period}
             </span>
           </div>
-          <h1 className="pp-title ed-display">{exp.case_title || experience.role}</h1>
-          <div className="pp-role">{experience.company}</div>
+          <h1 className="pp-title ed-display">
+            {exp.case_title?.trim() || experience.role?.trim() || 'Experiência profissional'}
+            <span className="pp-role block"> — {exp.case_title?.trim() ? `${experience.role?.trim() || 'Experiência profissional'} em ` : ''}{experience.company?.trim() || 'Produtos digitais'}</span>
+          </h1>
           {exp.excerpt && (
             <p style={{ marginTop: 16, fontFamily: 'Source Serif 4, Georgia, serif', fontSize: 18, lineHeight: 1.6, color: 'var(--ed-muted)', maxWidth: 640 }}>{exp.excerpt}</p>
           )}
@@ -206,9 +208,9 @@ export default function ExperienceDetail() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Quer conversar sobre <em>esta experiência</em>?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <a
                 className="pp-btn pp-btn-pri"

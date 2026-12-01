@@ -1,11 +1,2 @@
-interface SafeHTMLLiteProps {
-  html: string;
-  className?: string;
-  as?: keyof JSX.IntrinsicElements;
-}
-
-// Lightweight alternative to SafeHTML (no DOMPurify) for admin-controlled strings
-// Use only for content set by the site owner, never for user-generated content.
-export function SafeHTMLLite({ html, className, as: Component = 'div' }: SafeHTMLLiteProps) {
-  return <Component className={className} dangerouslySetInnerHTML={{ __html: html }} />;
-}
+// Editorial content uses the same sanitization and heading hierarchy as detail pages.
+export { SafeHTML as SafeHTMLLite } from '@/components/admin/SafeHTML';

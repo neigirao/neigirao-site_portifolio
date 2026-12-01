@@ -59,7 +59,7 @@ export function StackSection({ skills, isLoading }: Props) {
         <div className="ed-stack-grid">
           {categories.map((cat) => (
             <div key={cat} className="ed-stack-col">
-              <h4>{categoryLabels[cat] || cat}</h4>
+              <h3>{categoryLabels[cat] || cat}</h3>
               <ul>
                 {grouped[cat].map((s) => (
                   <li key={s.id}>{s.name}</li>

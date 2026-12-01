@@ -24,6 +24,20 @@ export default function SkillDetail() {
   const { data: skill, isLoading, error } = useSkillDetail(slug || '');
   const { experiences } = useExperiences();
   const { projects } = useProjects();
+  const relatedProjectsFromHook = useProjectsForSkill(skill?.name || '');
+  const relatedExperiences = experiences.filter(exp =>
+    !!skill?.name && exp.description.toLowerCase().includes(skill.name.toLowerCase())
+  ).slice(0, 3);
+  const seeAlsoItems = useSeeAlso([
+    ...relatedExperiences.map(exp => ({
+      id: exp.id,
+      slug: exp.slug,
+      title: exp.role,
+      subtitle: `${exp.company} • ${exp.period}`,
+      type: 'experience' as const
+    })),
+    ...relatedProjectsFromHook
+  ], 5);
 
   if (isLoading) {
     return (
@@ -46,27 +60,10 @@ export default function SkillDetail() {
   const description = skill.meta_description || skillDescriptions[skill.name] ||
     `Habilidade em ${skill.name} desenvolvida ao longo de +15 anos de experiência em produtos digitais e observabilidade.`;
 
-  const relatedExperiences = experiences.filter(exp =>
-    exp.description.toLowerCase().includes(skill.name.toLowerCase())
-  ).slice(0, 3);
-
-  const relatedProjectsFromHook = useProjectsForSkill(skill?.name || '');
-
   const relatedProjects = projects.filter(proj =>
     proj.tags?.some(tag => tag.toLowerCase().includes(skill.name.toLowerCase())) ||
     proj.description.toLowerCase().includes(skill.name.toLowerCase())
   ).slice(0, 3);
-
-  const seeAlsoItems = useSeeAlso([
-    ...relatedExperiences.map(exp => ({
-      id: exp.id,
-      slug: exp.slug,
-      title: exp.role,
-      subtitle: `${exp.company} • ${exp.period}`,
-      type: 'experience' as const
-    })),
-    ...relatedProjectsFromHook
-  ], 5);
 
   return (
     <div className="ed-root">
@@ -145,7 +142,10 @@ export default function SkillDetail() {
                 />
               </div>
             )}
-            <h1 className="pp-title ed-display" style={{ margin: 0 }}>{skill.name}</h1>
+            <h1 className="pp-title ed-display" style={{ margin: 0 }}>
+              {skill.name?.trim() || 'Competência profissional'}
+              <span className="pp-role block"> — {skill.category?.trim() || 'Habilidade em produtos digitais'}</span>
+            </h1>
           </div>
           <div className="pp-role">{description}</div>
         </div>
@@ -238,9 +238,9 @@ export default function SkillDetail() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Quer saber mais sobre <em>minhas habilidades</em>?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <button className="pp-btn pp-btn-pri" onClick={() => navigate('/contato')}>
                 Falar comigo

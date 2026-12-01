@@ -1,5 +1,6 @@
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { parseJsonSetting } from "@/lib/siteSettingsHelpers";
+import { SafeHTMLLite as SafeHTML } from './SafeHTMLLite';
 
 const DEFAULT_SECTORS = ["Seguros & Serviços financeiros", "Telecom", "Mídia & Entretenimento"];
 const DEFAULT_DOMAINS = ["Ecommerce", "Produto Digital", "Dados", "Observabilidade"];
@@ -58,9 +59,9 @@ export function EssaySection() {
           <div className="ed-essay-body">
             <p>
               <span className="ed-dropcap">N</span>
-              <span dangerouslySetInnerHTML={{ __html: opening }} />
+              <SafeHTML as="span" html={opening} />
             </p>
-            <p dangerouslySetInnerHTML={{ __html: second }} />
+            <SafeHTML as="p" html={second} />
           </div>
 
           <div className="ed-essay-side" style={{ textAlign: "right" }}>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DbExperience } from "@/hooks/usePortfolioData";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { SafeHTMLLite as SafeHTML } from "./SafeHTMLLite";
+import { Button } from '@/components/ui/button';
 
 interface Props {
   experiences: DbExperience[];
@@ -71,9 +72,9 @@ export function WorkSection({ experiences, isLoading }: Props) {
                           html={exp.description}
                         />
                         {needsTruncation && (
-                          <button className="desc-toggle" onClick={() => toggle(exp.id)}>
+                          <Button variant="link" className="desc-toggle" aria-expanded={isExpanded} aria-label={`${isExpanded ? 'Mostrar menos' : 'Mostrar mais'} sobre ${exp.role?.trim() || 'a experiência'} em ${exp.company?.trim() || 'esta empresa'}`} onClick={() => toggle(exp.id)}>
                             {isExpanded ? 'Mostrar menos ↑' : 'Mostrar mais ↓'}
-                          </button>
+                          </Button>
                         )}
                       </>
                     )}

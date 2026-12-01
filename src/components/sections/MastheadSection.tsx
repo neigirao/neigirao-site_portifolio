@@ -18,7 +18,7 @@ export function MastheadSection() {
 
   const brand = settings.masthead_brand || "Nei Girão";
   const edition = settings.masthead_edition || "Edição 2026 · Vol. XV";
-  const ctaLabel = settings.masthead_cta_label || "Baixar CV";
+  const ctaLabel = settings.masthead_cta_label?.trim() || "Baixar CV";
   const nav = parseJsonSetting<{ label: string; href: string }[]>(settings.masthead_nav, DEFAULT_NAV);
 
   const handleNavClick = () => setMenuOpen(false);
@@ -33,9 +33,9 @@ export function MastheadSection() {
         {nav.map((item, i) => (
           <span key={item.href + i} style={{ display: "inline" }}>
             {item.href.startsWith("/") && !item.href.startsWith("/#") ? (
-              <Link to={item.href}>{item.label}</Link>
+              <Link to={item.href}>{item.label?.trim() || `Ir para ${item.href}`}</Link>
             ) : (
-              <a href={item.href}>{item.label}</a>
+              <a href={item.href}>{item.label?.trim() || `Ir para ${item.href}`}</a>
             )}
             {i < nav.length - 1 && <span className="ed-sep">·</span>}
           </span>
@@ -67,9 +67,9 @@ export function MastheadSection() {
         <nav className="ed-mast-mobile-menu" onClick={handleNavClick}>
           {nav.map((item, i) => (
             item.href.startsWith("/") && !item.href.startsWith("/#") ? (
-              <Link key={item.href + i} to={item.href}>{item.label}</Link>
+              <Link key={item.href + i} to={item.href}>{item.label?.trim() || `Ir para ${item.href}`}</Link>
             ) : (
-              <a key={item.href + i} href={item.href}>{item.label}</a>
+              <a key={item.href + i} href={item.href}>{item.label?.trim() || `Ir para ${item.href}`}</a>
             )
           ))}
           <a className="ed-mast-cta" href={cvUrl} download aria-label={ctaLabel}>

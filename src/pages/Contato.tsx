@@ -321,9 +321,9 @@ export default function Contato() {
       <section className="pp-cta">
         <div className="ed-container">
           <div className="pp-cta-grid">
-            <h3>
+            <h2>
               Quer ver meu <em>trabalho</em> primeiro?
-            </h3>
+            </h2>
             <div className="pp-cta-actions">
               <Link to="/sobre" className="pp-btn pp-btn-pri">Conhecer trajetória</Link>
               <Link to="/" className="pp-btn pp-btn-sec">Ver portfólio completo</Link>

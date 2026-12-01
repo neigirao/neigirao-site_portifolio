@@ -111,10 +111,10 @@ export default function LabDetail() {
               <span className="ed-mono" style={{ color: 'var(--ed-accent)' }}>{project.brand || 'LAB'}</span>
               <span className="ed-mono" style={{ color: 'var(--ed-muted)', marginLeft: 12 }}>{project.year}</span>
             </div>
-            <h1 className="pp-title">{project.title}</h1>
-            {project.category && (
-              <p className="pp-role" style={{ fontStyle: 'italic', color: 'var(--ed-muted)' }}>{project.category}</p>
-            )}
+            <h1 className="pp-title">
+              {project.title?.trim() || 'Projeto do Lab'}
+              <span className="pp-role block"> — {project.category?.trim() || 'Projeto pessoal do Lab'}</span>
+            </h1>
           </div>
         </section>
 
