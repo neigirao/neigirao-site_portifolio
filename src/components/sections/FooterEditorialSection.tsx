@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 export function FooterEditorialSection() {
@@ -8,6 +9,9 @@ export function FooterEditorialSection() {
   return (
     <footer className="ed-foot">
       <div>{left}</div>
+      <nav aria-label="Rodapé">
+        <Link to="/sobre">Sobre</Link> · <Link to="/artigos">Artigos</Link>
+      </nav>
       <div>{right}</div>
     </footer>
   );

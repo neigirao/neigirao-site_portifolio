@@ -3,6 +3,7 @@ import path from "node:path";
 import type { Plugin, ResolvedConfig } from "vite";
 import { PAGE_META } from "../src/config/pageMeta";
 import { BASE_URL } from "../src/config/constants";
+import { PERSON } from "../src/config/person";
 
 interface Meta {
   title: string;
@@ -54,6 +55,15 @@ export function staticMeta(): Plugin {
     configResolved(resolved) {
       config = resolved;
     },
+    // Crawlers that skip JavaScript still learn who the site is about.
+    transformIndexHtml: () => [
+      {
+        tag: "script",
+        attrs: { type: "application/ld+json" },
+        children: JSON.stringify({ "@context": "https://schema.org", ...PERSON }),
+        injectTo: "head",
+      },
+    ],
     closeBundle() {
       const outDir = path.resolve(config.root, config.build.outDir);
       const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");

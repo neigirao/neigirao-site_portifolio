@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { SEOHead } from "@/components/SEO";
 import { PAGE_META } from "@/config/pageMeta";
+import { PERSON } from "@/config/person";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { useExperiences, useSkills, useEducation } from "@/hooks/usePortfolioData";
 import { prefetchRoute } from "@/utils/prefetch";
@@ -24,14 +25,8 @@ export default function Sobre() {
 
   const personSchema = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nei Girão",
-    "jobTitle": "Product Manager",
-    "url": `${BASE_URL}/sobre`,
+    ...PERSON,
     "email": AUTHOR_EMAIL,
-    "sameAs": [AUTHOR_LINKEDIN],
-    "description": "Product Manager com +15 anos de experiência em Observabilidade e Produtos Digitais",
-    "address": { "@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressCountry": "BR" },
     "alumniOf": education.map(edu => ({ "@type": "EducationalOrganization", "name": edu.institution })),
     "worksFor": experiences[0] ? { "@type": "Organization", "name": experiences[0].company } : undefined,
     "knowsAbout": skills.map(s => s.name)

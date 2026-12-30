@@ -5,13 +5,12 @@
  * - Person schema com experiências e educação
  * - FAQPage schema
  * - WebSite schema
- * - BreadcrumbList schema
  * - ItemList schema para experiências e projetos
- * - Course schema para educação
  */
 
 import { useExperiences, useSkills, useEducation, useProjects, useFAQs } from "@/hooks/usePortfolioData";
 import { BASE_URL } from "@/config/constants";
+import { PERSON } from "@/config/person";
 
 interface SchemaProps {
   baseUrl?: string;
@@ -27,16 +26,9 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
   // Build Person schema with dynamic data
   const personSchema = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Nei Girão",
-    "jobTitle": "Product Leader",
-    "description": "Product Leader em Transformação Digital com +15 anos de experiência em produtos digitais, observabilidade e customer experience em Icatu, Oi, TIM e Globo",
-    "url": baseUrl,
+    ...PERSON,
     "email": "neigirao@gmail.com",
     "telephone": "+5521989921711",
-    "sameAs": [
-      "https://linkedin.com/in/neigirao"
-    ],
     "alumniOf": education.map(edu => ({
       "@type": "EducationalOrganization",
       "name": edu.institution,
@@ -48,7 +40,7 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
     } : undefined,
     "hasOccupation": {
       "@type": "Occupation",
-      "name": "Product Leader",
+      "name": PERSON.jobTitle,
       "skills": skills.map(s => s.name).join(", "),
       "occupationLocation": {
         "@type": "City",
@@ -64,24 +56,9 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
     "@type": "WebSite",
     "name": "Nei Girão",
     "url": baseUrl,
-    "description": "Portfolio profissional de Nei Girão, Product Leader em Transformação Digital e Observabilidade",
-    "author": {
-      "@type": "Person",
-      "name": "Nei Girão"
-    }
+    "description": "Portfolio profissional de Nei Girão, Product Manager, produtos digitais e observabilidade",
+    "author": { "@id": PERSON["@id"] }
   };
-
-  // Build BreadcrumbList schema (only real indexable URLs)
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": `${baseUrl}/` },
-      { "@type": "ListItem", "position": 2, "name": "Sobre", "item": `${baseUrl}/sobre` },
-      { "@type": "ListItem", "position": 3, "name": "Contato", "item": `${baseUrl}/contato` }
-    ]
-  };
-
 
   // Build ItemList schema for Experiences
   const experienceListSchema = experiences.length > 0 ? {
@@ -127,21 +104,6 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
     }))
   } : null;
 
-  // Build Course schema for Education entries
-  const courseSchemas = education.map(edu => ({
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": edu.degree,
-    "provider": {
-      "@type": "EducationalOrganization",
-      "name": edu.institution
-    },
-    "description": edu.description?.replace(/<[^>]*>/g, '') || `${edu.degree} cursado em ${edu.institution}`,
-    "temporalCoverage": edu.period,
-    "educationalLevel": "Higher Education",
-    "inLanguage": "pt-BR"
-  }));
-
   return (
     <>
       <script
@@ -151,10 +113,6 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       {experienceListSchema && (
         <script
@@ -174,13 +132,6 @@ export function DynamicSchema({ baseUrl = BASE_URL }: SchemaProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       )}
-      {courseSchemas.map((schema, i) => (
-        <script
-          key={`course-${i}`}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
     </>
   );
 }
