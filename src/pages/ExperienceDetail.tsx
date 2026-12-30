@@ -69,7 +69,7 @@ export default function ExperienceDetail() {
       }) }} />
       <BreadcrumbSchema items={[
         { name: 'Início', url: '/' },
-        { name: 'Experiências', url: '/#experience' },
+        { name: 'Experiências', url: '/#work' },
         { name: `${experience.role} — ${experience.company}` },
       ]} />
 
@@ -82,7 +82,7 @@ export default function ExperienceDetail() {
         <nav className="ed-mast-right">
           <Link to="/">Início</Link>
           <span className="ed-sep">·</span>
-          <Link to="/#experience">Experiência</Link>
+          <Link to="/#work">Experiência</Link>
           <span className="ed-sep">·</span>
           <Link to="/#projects">Projetos</Link>
           <span className="ed-sep">·</span>
@@ -95,7 +95,7 @@ export default function ExperienceDetail() {
         <div className="pp-crumb">
           <Link to="/">Nei Girão</Link>
           <span className="pp-crumb-sep">/</span>
-          <Link to="/#experience">Trajetória</Link>
+          <Link to="/#work">Trajetória</Link>
           <span className="pp-crumb-sep">/</span>
           <span className="pp-crumb-current">{experience.company}</span>
         </div>
@@ -219,7 +219,7 @@ export default function ExperienceDetail() {
                 Falar comigo
               </a>
               <a href={cvUrl} download className="pp-btn pp-btn-sec">Baixar CV</a>
-              <button className="pp-btn pp-btn-ghost" onClick={() => navigate('/#experience')}>
+              <button className="pp-btn pp-btn-ghost" onClick={() => navigate('/#work')}>
                 Ver trajetória ↑
               </button>
             </div>

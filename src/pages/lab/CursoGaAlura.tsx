@@ -62,7 +62,7 @@ export function CursoGaAlura() {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Início", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Lab", "item": `${BASE_URL}/#lab` },
+          { "@type": "ListItem", "position": 2, "name": "Lab", "item": `${BASE_URL}/lab` },
           { "@type": "ListItem", "position": 3, "name": "Curso de Google Analytics na Alura" }
         ]
       }
@@ -84,7 +84,7 @@ export function CursoGaAlura() {
       />
       <BreadcrumbSchema items={[
         { name: 'Início', url: '/' },
-        { name: 'Lab', url: '/#lab' },
+        { name: 'Lab', url: '/lab' },
         { name: 'Curso de Google Analytics na Alura' },
       ]} />
 
@@ -95,7 +95,7 @@ export function CursoGaAlura() {
           <Link to="/" className="c-mast-brand">Nei Girão</Link>
           <nav className="c-mast-right c-mono">
             <Link to="/#projects" className="lnk">Projetos</Link>
-            <Link to="/#lab" className="lnk">Lab</Link>
+            <Link to="/lab" className="lnk">Lab</Link>
             <Link to="/#contact" className="lnk">Contato</Link>
             <a
               className="c-btn pri sm"
@@ -113,7 +113,7 @@ export function CursoGaAlura() {
         <div className="c-wrap">
           <nav className="c-crumb c-mono" aria-label="Breadcrumb">
             <Link to="/">Início</Link><span>/</span>
-            <Link to="/#lab">Lab</Link><span>/</span>
+            <Link to="/lab">Lab</Link><span>/</span>
             <span>Curso na Alura</span>
           </nav>
 

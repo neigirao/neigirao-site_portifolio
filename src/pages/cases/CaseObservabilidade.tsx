@@ -251,7 +251,7 @@ export default function CaseObservabilidade() {
             <section id="resultado">
               <h2><span className="n">04 — Resultado</span>O que mudou</h2>
               <div className="c-result">
-                <div className="big">Disponibilidade</div>
+                <div className="big word">Disponibilidade</div>
                 <div><span className="c-mono">Uma métrica para todas as aplicações</span><p>O principal resultado foi ter uma métrica de disponibilidade das aplicações, calculada com dados em tempo real e vista por produto, tecnologia e liderança.</p></div>
               </div>
               <div className="c-outs">

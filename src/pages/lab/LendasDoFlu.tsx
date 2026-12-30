@@ -101,7 +101,7 @@ export function LendasDoFlu() {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Início", "item": `${BASE_URL}/` },
-          { "@type": "ListItem", "position": 2, "name": "Lab", "item": `${BASE_URL}/#lab` },
+          { "@type": "ListItem", "position": 2, "name": "Lab", "item": `${BASE_URL}/lab` },
           { "@type": "ListItem", "position": 3, "name": "Lendas do Flu" }
         ]
       }
@@ -124,7 +124,7 @@ export function LendasDoFlu() {
       />
       <BreadcrumbSchema items={[
         { name: 'Início', url: '/' },
-        { name: 'Lab', url: '/#lab' },
+        { name: 'Lab', url: '/lab' },
         { name: 'Lendas do Flu' },
       ]} />
 
@@ -135,7 +135,7 @@ export function LendasDoFlu() {
           <Link to="/" className="c-mast-brand">Nei Girão</Link>
           <nav className="c-mast-right c-mono">
             <Link to="/#projects" className="lnk">Projetos</Link>
-            <Link to="/#lab" className="lnk">Lab</Link>
+            <Link to="/lab" className="lnk">Lab</Link>
             <Link to="/#contact" className="lnk">Contato</Link>
           </nav>
         </div>
@@ -145,7 +145,7 @@ export function LendasDoFlu() {
         <div className="c-wrap">
           <nav className="c-crumb c-mono" aria-label="Breadcrumb">
             <Link to="/">Início</Link><span>/</span>
-            <Link to="/#lab">Lab</Link><span>/</span>
+            <Link to="/lab">Lab</Link><span>/</span>
             <span>Lendas do Flu</span>
           </nav>
 

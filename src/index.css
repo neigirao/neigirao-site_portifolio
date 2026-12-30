@@ -701,6 +701,9 @@ All colors MUST be HSL.
   font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ed-muted); position: sticky; top: 40px;
 }
+.pp-grid > * { min-width: 0; }
+.pp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pp-channel-row { display: grid; grid-template-columns: 160px 1fr 24px; gap: 24px; }
 .pp-side-block + .pp-side-block { margin-top: 40px; }
 .pp-side-head { color: var(--ed-accent); margin-bottom: 8px; }
 .pp-outcome {
@@ -811,8 +814,12 @@ All colors MUST be HSL.
 }
 
 @media (max-width: 800px) {
-  .pp-grid { grid-template-columns: 1fr; }
+  .pp-grid { grid-template-columns: minmax(0, 1fr); }
   .pp-side { position: static; }
+  .pp-field-row { grid-template-columns: minmax(0, 1fr); }
+  .pp-channel-row { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px 16px; }
+  .pp-channel-row > :nth-child(2) { grid-row: 2; grid-column: 1; overflow-wrap: anywhere; }
+  .pp-channel-row > :nth-child(3) { grid-row: 1; grid-column: 2; }
   .pp-cta-grid { grid-template-columns: 1fr; }
   .pp-nav-grid { grid-template-columns: 1fr; gap: 0; }
   .pp-nav-next { text-align: left; }

@@ -9,6 +9,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ScrollToHash } from "@/components/ScrollToHash";
 
 // Eager load - critical path
 import Index from "./pages/Index";
@@ -96,6 +97,7 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <FaviconInjector />
+          <ScrollToHash />
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Index />} />

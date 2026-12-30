@@ -56,7 +56,7 @@ export function SEOHead({
   author = defaultMeta.author,
   noIndex = false
 }: SEOHeadProps) {
-  const fullTitle = title === defaultMeta.title ? title : `${title} | Nei Girão`;
+  const fullTitle = title.includes("Nei Girão") ? title : `${title} | Nei Girão`;
 
   return (
     <Helmet>
@@ -92,7 +92,6 @@ export function SEOHead({
       <link rel="alternate" hrefLang="x-default" href={canonicalUrl} />
 
       {/* Additional SEO tags */}
-      <meta name="theme-color" content="#1e3a5f" />
       <meta name="format-detection" content="telephone=no" />
     </Helmet>
   );

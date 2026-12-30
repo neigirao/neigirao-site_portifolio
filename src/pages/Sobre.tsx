@@ -60,7 +60,7 @@ export default function Sobre() {
         <nav className="ed-mast-right">
           <Link to="/">Início</Link>
           <span className="ed-sep">·</span>
-          <Link to="/#experience">Trajetória</Link>
+          <Link to="/#work">Trajetória</Link>
           <span className="ed-sep">·</span>
           <Link to="/#projects">Projetos</Link>
           <span className="ed-sep">·</span>

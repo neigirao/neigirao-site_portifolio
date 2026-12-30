@@ -37,7 +37,7 @@ export function StackSection({ skills, isLoading }: Props) {
 
   if (isLoading) {
     return (
-      <section className="ed-section">
+      <section className="ed-section" id="skills">
         <div className="ed-container">
           <div style={{ height: 200 }} />
         </div>
@@ -46,7 +46,7 @@ export function StackSection({ skills, isLoading }: Props) {
   }
 
   return (
-    <section className="ed-section">
+    <section className="ed-section" id="skills">
       <div className="ed-container">
         <div className="ed-section-head">
           <div>
