@@ -185,7 +185,7 @@ export default function CasePrevidencia() {
                 <div><span className="c-mono">Faturamento por mês</span><p>Um canal de venda novo para a Icatu, que passou a faturar mais de R$ 1 milhão por mês só no digital.</p></div>
               </div>
               <div className="c-outs">
-                <div className="c-out"><div className="t">+15% de conversão online</div><div className="d">Somando os ecommerces de Seguro de Vida e Previdência Privada.</div></div>
+                <div className="c-out"><div className="t">+20% de conversão online</div><div className="d">Somando os ecommerces de Seguro de Vida e Previdência Privada.</div></div>
                 <div className="c-out"><div className="t">Contratação 100% digital</div><div className="d">Da simulação ao primeiro aporte, sem precisar de atendimento.</div></div>
                 <div className="c-out"><div className="t">Comparação transparente</div><div className="d">Taxa, risco e rentabilidade de todos os fundos no mesmo formato.</div></div>
               </div>

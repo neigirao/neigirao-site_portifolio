@@ -42,7 +42,7 @@ export default function CaseSeguroVida() {
           {
             "@type": "Article",
             "headline": "Como transformamos a venda de seguro de vida em uma jornada digital",
-            "description": "Case de Product Management: ecommerce de Seguro de Vida da Icatu Seguros, +15% de conversão online.",
+            "description": "Case de Product Management: ecommerce de Seguro de Vida da Icatu Seguros, +20% de conversão online.",
             "author": { "@type": "Person", "name": "Nei Girão", "url": BASE_URL },
             "about": { "@type": "Organization", "name": "Icatu Seguros" },
             "inLanguage": "pt-BR",
@@ -79,13 +79,13 @@ export default function CaseSeguroVida() {
 
           <header className="c-hero">
             <div className="c-kicker c-mono">Case · Icatu Seguros · 2021 — 2024</div>
-            <h1 className="c-disp">Seguro de vida sem corretor, sem ligação: <em>a jornada digital</em> que aumentou a conversão em 15%</h1>
+            <h1 className="c-disp">Seguro de vida sem corretor, sem ligação: <em>a jornada digital</em> que aumentou a conversão em 20%</h1>
             <p className="c-dek">Seguro de vida sempre foi vendido numa conversa. Este é o caso de como transformamos essa conversa em um ecommerce que o cliente consegue usar sozinho, do início ao fim, e que converte.</p>
             <div className="c-facts">
               <div className="c-fact"><div className="k c-mono">Meu papel</div><div className="v">Product Manager, dono do ecommerce</div></div>
               <div className="c-fact"><div className="k c-mono">Time</div><div className="v">2 squads · 17 pessoas</div></div>
               <div className="c-fact"><div className="k c-mono">Período</div><div className="v">2021 — 2024</div></div>
-              <div className="c-fact"><div className="k c-mono">Resultado</div><div className="v big">+15%</div></div>
+              <div className="c-fact"><div className="k c-mono">Resultado</div><div className="v big">+20%</div></div>
             </div>
             <figure className="c-shot">
               <div className="c-frame">
@@ -119,7 +119,7 @@ export default function CaseSeguroVida() {
                 <li><strong>Desafio:</strong> vender seguro de vida online, um produto que depende de confiança e normalmente é vendido por corretor.</li>
                 <li><strong>O que fiz:</strong> liderei o discovery, defini a jornada de cotação, contratação e pagamento, e instrumentei o funil de ponta a ponta.</li>
                 <li><strong>Como:</strong> 2 squads multidisciplinares, releases curtos guiados por dados, observabilidade com Dynatrace e Azure Monitor.</li>
-                <li><strong>Resultado:</strong> +15% de conversão nas vendas online.</li>
+                <li><strong>Resultado:</strong> +20% de conversão nas vendas online.</li>
               </ul>
             </div>
 
@@ -184,7 +184,7 @@ export default function CaseSeguroVida() {
             <section id="resultado">
               <h2><span className="n">04 — Resultado</span>O que mudou</h2>
               <div className="c-result">
-                <div className="big">+15%</div>
+                <div className="big">+20%</div>
                 <div><span className="c-mono">Conversão online</span><p>Aumento na taxa de conversão das vendas online de Seguro de Vida depois das iterações na jornada.</p></div>
               </div>
               <div className="c-outs">

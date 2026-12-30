@@ -65,7 +65,7 @@ export const experiences: Experience[] = [
     company: "Icatu Seguros",
     description: [
       "Liderei equipes de Produtos Digitais e Observabilidade, contribuindo para 7 produtos digitais",
-      "Criei e operei Ecommerce para Seguro de Vida e Previdência Privada, aumentando conversão em 15%",
+      "Criei e operei Ecommerce para Seguro de Vida e Previdência Privada, aumentando conversão em 20%",
       "Apliquei metodologias ágeis (Scrum) para reduzir time-to-market",
       "Gerenciei equipe de 5 membros e coordenei 2 squads com 17 membros"
     ]
@@ -169,7 +169,7 @@ export const projects: Project[] = [
   {
     title: "Ecommerce Seguro de Vida",
     company: "Icatu Seguros",
-    description: "Criação e operação de plataforma de ecommerce para seguro de vida, aumentando taxa de conversão em 15%",
+    description: "Criação e operação de plataforma de ecommerce para seguro de vida, aumentando taxa de conversão em 20%",
     link: "https://digitallojas.com.br/icatuseguros/vidadigital/home"
   },
   {

@@ -18,7 +18,7 @@ export function EssaySection() {
 
   const currentCompany = settings.essay_current_company || "Icatu Seguros";
   const currentRole = settings.essay_current_role || "PM · Coordenador de TI";
-  const teamDirect = settings.essay_team_direct || "20";
+  const teamDirect = settings.essay_team_direct || "12";
   const teamSquads = settings.essay_team_squads || "35";
   const teamDirectLabel = settings.essay_team_direct_label || "diretos";
   const teamSquadsLabel = settings.essay_team_squads_label || "em squads";
