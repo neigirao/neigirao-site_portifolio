@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -111,10 +112,10 @@ export function LendasDoFlu() {
   return (
     <div className="case-page case-ldf">
       <SEOHead
-        title="Lendas do Flu: quiz do Fluminense, dados e vibe code | Case · Nei Girão"
-        description="Case de produto de Nei Girão, Product Manager: o Lendas do Flu, quiz do Fluminense feito com vibe code, React e Supabase. Dados, especiais, admin, monitoramento e um servidor MCP."
+        title={PAGE_META["/lab/lendas-do-flu"].title}
+        description={PAGE_META["/lab/lendas-do-flu"].description}
         canonicalUrl={`${BASE_URL}/lab/lendas-do-flu`}
-        ogImage="https://lendasdoflu.com/1-og-lendas.png"
+        ogImage={PAGE_META["/lab/lendas-do-flu"].ogImage}
         ogType="article"
         keywords={['Lendas do Flu', 'quiz Fluminense', 'vibe coding', 'product manager', 'case de produto', 'Supabase', 'React', 'MCP', 'analytics', 'Nei Girão']}
       />

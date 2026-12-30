@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -72,8 +73,8 @@ export function CursoGaAlura() {
   return (
     <div className="case-page case-ga-alura">
       <SEOHead
-        title="Curso de Google Analytics na Alura: como ensinei o básico com algo a mais | Nei Girão"
-        description="Como criei e gravei o curso Google Analytics: Medindo o sucesso do seu site, na Alura, em 2017: roteiro, um e-commerce real como exemplo e aulas curtas com exercícios."
+        title={PAGE_META["/lab/curso-google-analytics-alura"].title}
+        description={PAGE_META["/lab/curso-google-analytics-alura"].description}
         canonicalUrl={`${BASE_URL}/lab/curso-google-analytics-alura`}
         ogType="article"
         keywords={['curso Google Analytics', 'Alura', 'Google Analytics para iniciantes', 'web analytics', 'instrutor Alura', 'Nei Girão']}

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -29,8 +30,8 @@ export default function CaseSeguroVida() {
   return (
     <div className="case-page case-seguro-vida">
       <SEOHead
-        title="Case: ecommerce de Seguro de Vida da Icatu — +15% de conversão online | Nei Girão"
-        description="Como levei a venda de seguro de vida da Icatu para uma jornada 100% digital: discovery, decisões de produto, observabilidade e +15% de conversão online."
+        title={PAGE_META["/projeto/ecommerce-seguro-de-vida-nei-girao"].title}
+        description={PAGE_META["/projeto/ecommerce-seguro-de-vida-nei-girao"].description}
         canonicalUrl={`${BASE_URL}/projeto/ecommerce-seguro-de-vida-nei-girao`}
         ogType="article"
         keywords={['Seguro de Vida', 'Icatu', 'ecommerce', 'Product Manager', 'Nei Girão']}

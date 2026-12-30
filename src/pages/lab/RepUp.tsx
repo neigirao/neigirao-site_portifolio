@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SEOHead } from "@/components/SEO/SEOHead";
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { BASE_URL } from "@/config/constants";
 import "@/styles/cases.css";
@@ -137,10 +138,10 @@ export function RepUp() {
   return (
     <div className="case-page case-repup">
       <SEOHead
-        title="Rep Up: app de musculação grátis para iPhone, offline e sem anúncios | Nei Girão"
-        description="Rep Up é um app de treino grátis para iPhone: monta o treino em duas perguntas, ensina 876 exercícios e funciona sem internet. Veja como foi criado e aprovado na App Store."
+        title={PAGE_META["/lab/rep-up"].title}
+        description={PAGE_META["/lab/rep-up"].description}
         canonicalUrl={`${BASE_URL}/lab/rep-up`}
-        ogImage={`${BASE_URL}/lab/rep-up/og.png`}
+        ogImage={`${BASE_URL}${PAGE_META["/lab/rep-up"].ogImage}`}
         ogType="article"
         keywords={[
           "app de musculação grátis",

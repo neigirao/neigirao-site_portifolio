@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { SEOHead } from "@/components/SEO";
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { AUTHOR_EMAIL, AUTHOR_LINKEDIN, AUTHOR_WHATSAPP, BASE_URL } from "@/config/constants";
 import { toast } from "sonner";
@@ -80,8 +81,8 @@ export default function Contato() {
   return (
     <div className="ed-root">
       <SEOHead
-        title="Contato - Nei Girão | Product Manager"
-        description="Entre em contato com Nei Girão para projetos, parcerias e oportunidades em Product Management e Observabilidade. Rio de Janeiro, Brasil."
+        title={PAGE_META["/contato"].title}
+        description={PAGE_META["/contato"].description}
         canonicalUrl={`${BASE_URL}/contato`}
         keywords={["contato", "Nei Girão", "Product Manager", "oportunidades", "parcerias", "Rio de Janeiro"]}
       />

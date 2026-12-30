@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { SEOHead } from "@/components/SEO/SEOHead";
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { BASE_URL } from "@/config/constants";
 import "@/styles/cases.css";
@@ -145,10 +146,10 @@ export function PileOfBooks() {
   return (
     <div className="case-page case-pile">
       <SEOHead
-        title="Pile of Books: app de estante de livros, HQs e mangás grátis | Nei Girão"
-        description="Estante grátis de livros, HQs e mangás para iPhone e web: diário de leitura, estatísticas de verdade e retrospectiva. Da ideia à App Store em 26 dias."
+        title={PAGE_META["/lab/pile-of-books"].title}
+        description={PAGE_META["/lab/pile-of-books"].description}
         canonicalUrl={`${BASE_URL}/lab/pile-of-books`}
-        ogImage={`${BASE_URL}/lab/pile-of-books/og.png`}
+        ogImage={`${BASE_URL}${PAGE_META["/lab/pile-of-books"].ogImage}`}
         ogType="article"
         keywords={[
           "app de estante de livros",

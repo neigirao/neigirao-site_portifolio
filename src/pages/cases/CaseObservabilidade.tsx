@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -29,8 +30,8 @@ export default function CaseObservabilidade() {
   return (
     <div className="case-page case-obs">
       <SEOHead
-        title="Case: criando a área de Observabilidade da Icatu Seguros — Dynatrace, Grafana e release | Nei Girão"
-        description="Como estruturei a área de Observabilidade, Release e Delivery da Icatu Seguros: dashboards no Grafana com dados em tempo real do Application Insights e uma métrica única de disponibilidade das aplicações."
+        title={PAGE_META["/projeto/nei-girao-observabilidade-icatu"].title}
+        description={PAGE_META["/projeto/nei-girao-observabilidade-icatu"].description}
         canonicalUrl={`${BASE_URL}/projeto/nei-girao-observabilidade-icatu`}
         ogType="article"
         keywords={['Observabilidade', 'Icatu', 'Dynatrace', 'Grafana', 'Product Manager', 'Release', 'Nei Girão']}
