@@ -127,7 +127,7 @@ export function RepUp() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: `${BASE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Lab", item: `${BASE_URL}/#lab` },
+          { "@type": "ListItem", position: 2, name: "Lab", item: `${BASE_URL}/lab` },
           { "@type": "ListItem", position: 3, name: "Rep Up" },
         ],
       },
@@ -159,7 +159,7 @@ export function RepUp() {
         <meta name="apple-itunes-app" content="app-id=6812042720" />
       </Helmet>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <BreadcrumbSchema items={[{ name: "Início", url: "/" }, { name: "Lab", url: "/#lab" }, { name: "Rep Up" }]} />
+      <BreadcrumbSchema items={[{ name: "Início", url: "/" }, { name: "Lab", url: "/lab" }, { name: "Rep Up" }]} />
 
       <div className="c-progress" ref={progressRef} />
 
@@ -172,7 +172,7 @@ export function RepUp() {
             <Link to="/#projects" className="lnk">
               Projetos
             </Link>
-            <Link to="/#lab" className="lnk">
+            <Link to="/lab" className="lnk">
               Lab
             </Link>
             <Link to="/#contact" className="lnk">
@@ -195,7 +195,7 @@ export function RepUp() {
           <nav className="c-crumb c-mono" aria-label="Breadcrumb">
             <Link to="/">Início</Link>
             <span>/</span>
-            <Link to="/#lab">Lab</Link>
+            <Link to="/lab">Lab</Link>
             <span>/</span>
             <span>Rep Up</span>
           </nav>

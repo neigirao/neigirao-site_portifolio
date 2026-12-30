@@ -1131,9 +1131,10 @@
   .case-page .c-mast-right a.lnk { display: none; }
   .case-page .c-outs { grid-template-columns: 1fr; }
   .case-page .c-result {
-    grid-template-columns: 1fr; gap: 16px; padding: 32px 26px;
+    grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 32px 26px;
   }
   .case-page .c-result .big { font-size: 72px; }
+  .case-page .c-result .big.word { font-size: clamp(34px, 11.5vw, 72px); }
   .case-page .c-cta .c-wrap { grid-template-columns: 1fr; }
   .case-page .c-cta h2 { font-size: 34px; }
   .case-page .c-next .t { font-size: 28px; }

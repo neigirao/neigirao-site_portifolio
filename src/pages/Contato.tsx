@@ -181,7 +181,7 @@ export default function Contato() {
               <div className="pp-section">
                 <h2>Envie uma mensagem</h2>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+                  <div className="pp-field-row">
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       <label htmlFor="name" style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ed-muted)' }}>
                         Nome *
@@ -291,9 +291,9 @@ export default function Contato() {
                       href={item.href}
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noopener noreferrer' : undefined}
+                      className="pp-channel-row"
                       style={{
-                        display: 'grid', gridTemplateColumns: '160px 1fr 24px',
-                        gap: 24, padding: '18px 0', borderBottom: '1px solid var(--ed-line)',
+                        padding: '18px 0', borderBottom: '1px solid var(--ed-line)',
                         textDecoration: 'none', color: 'inherit', alignItems: 'center',
                         transition: 'padding .15s',
                       }}

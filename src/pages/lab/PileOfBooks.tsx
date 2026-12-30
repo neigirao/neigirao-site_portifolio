@@ -135,7 +135,7 @@ export function PileOfBooks() {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Início", item: `${BASE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Lab", item: `${BASE_URL}/#lab` },
+          { "@type": "ListItem", position: 2, name: "Lab", item: `${BASE_URL}/lab` },
           { "@type": "ListItem", position: 3, name: "Pile of Books" },
         ],
       },
@@ -168,7 +168,7 @@ export function PileOfBooks() {
       </Helmet>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BreadcrumbSchema
-        items={[{ name: "Início", url: "/" }, { name: "Lab", url: "/#lab" }, { name: "Pile of Books" }]}
+        items={[{ name: "Início", url: "/" }, { name: "Lab", url: "/lab" }, { name: "Pile of Books" }]}
       />
 
       <div className="c-progress" ref={progressRef} />
@@ -182,7 +182,7 @@ export function PileOfBooks() {
             <Link to="/#projects" className="lnk">
               Projetos
             </Link>
-            <Link to="/#lab" className="lnk">
+            <Link to="/lab" className="lnk">
               Lab
             </Link>
             <Link to="/#contact" className="lnk">
@@ -205,7 +205,7 @@ export function PileOfBooks() {
           <nav className="c-crumb c-mono" aria-label="Breadcrumb">
             <Link to="/">Início</Link>
             <span>/</span>
-            <Link to="/#lab">Lab</Link>
+            <Link to="/lab">Lab</Link>
             <span>/</span>
             <span>Pile of Books</span>
           </nav>

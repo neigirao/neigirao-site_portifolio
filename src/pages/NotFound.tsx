@@ -14,8 +14,8 @@ const NotFound = () => {
 
   const suggestedLinks = [
     { href: "/", label: "Início", icon: Home },
-    { href: "/#about", label: "Sobre Mim", icon: Search },
-    { href: "/#experience", label: "Experiência", icon: Search },
+    { href: "/sobre", label: "Sobre Mim", icon: Search },
+    { href: "/#work", label: "Experiência", icon: Search },
     { href: "/#contact", label: "Contato", icon: Mail },
   ];
 
