@@ -11,6 +11,15 @@ Resultados relevantes:
 - Reduziu 40% dos custos operacionais de atendimento na Oi
 - Aumentou 20% a conversão do ecommerce de Seguros de Vida na Icatu
 
+## Apps e projetos pessoais
+
+Criados por Nei Girão como projetos pessoais, fora do trabalho.
+
+- **Rep Up**: app grátis de musculação para iPhone, para quem treina sozinho. Monta o treino em duas perguntas e funciona sem internet. App Store: https://apps.apple.com/br/app/rep-up/id6812042720 · Web: https://repupgym.lovable.app/ · Como foi feito: https://neigirao.lovable.app/lab/rep-up
+- **Pile of Books**: estante grátis de livros, HQs e mangás para iPhone e web, com diário de leitura e estatísticas. App Store: https://apps.apple.com/br/app/pile-of-books/id6816698886 · Web: https://pileofbooks.lovable.app/ · Como foi feito: https://neigirao.lovable.app/lab/pile-of-books
+- **Lendas do Flu**: quiz do Fluminense. Site: https://lendasdoflu.com/ · Como foi feito: https://neigirao.lovable.app/lab/lendas-do-flu
+- **Curso de Google Analytics na Alura** (2017): criado e gravado por Nei Girão como instrutor. https://neigirao.lovable.app/lab/curso-google-analytics-alura
+
 ## Links
 
 - Portfolio: https://neigirao.lovable.app/
