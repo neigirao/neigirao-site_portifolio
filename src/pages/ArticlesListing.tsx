@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { usePublishedArticles } from '@/hooks/useArticles';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BASE_URL } from '@/config/constants';
 import { OptimizedImage } from '@/components/ui/optimized-image';
 import { prefetchRoute } from '@/utils/prefetch';
@@ -22,8 +23,8 @@ export default function ArticlesListing() {
   return (
     <div className="ed-root">
       <SEOHead
-        title="Artigos | Nei Girão"
-        description="Artigos sobre Product Management, Observabilidade, Produtos Digitais e carreira em tecnologia por Nei Girão."
+        title={PAGE_META["/artigos"].title}
+        description={PAGE_META["/artigos"].description}
         canonicalUrl={`${BASE_URL}/artigos`}
         keywords={['artigos', 'blog', 'product management', 'observabilidade', 'Nei Girão']}
       />

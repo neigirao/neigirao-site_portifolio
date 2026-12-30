@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -29,8 +30,8 @@ export default function CaseMeuTIM() {
   return (
     <div className="case-page case-meu-tim">
       <SEOHead
-        title="Case: Meu TIM — como levar a nota de um app de 1,5 para 4,5 estrelas | Nei Girão"
-        description="Como liderei a Performance Digital do app Meu TIM: estabilidade antes de novas funções, releases com critério e as avaliações das lojas no backlog. Nota de 1,5 para 4,5."
+        title={PAGE_META["/projeto/nei-girao-meu-tim-app-tim"].title}
+        description={PAGE_META["/projeto/nei-girao-meu-tim-app-tim"].description}
         canonicalUrl={`${BASE_URL}/projeto/nei-girao-meu-tim-app-tim`}
         ogType="article"
         keywords={['Meu TIM', 'TIM Brasil', 'app', 'Product Owner', 'performance digital', 'Nei Girão']}

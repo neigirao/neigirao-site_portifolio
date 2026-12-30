@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -29,8 +30,8 @@ export default function CasePrevidencia() {
   return (
     <div className="case-page case-previdencia">
       <SEOHead
-        title="Case: ecommerce de Previdência Privada da Icatu — jornada digital de ponta a ponta | Nei Girão"
-        description="Como desenhei a jornada digital de Previdência Privada da Icatu: decisões de produto para um produto de decisão longa, linguagem clara e funil instrumentado."
+        title={PAGE_META["/projeto/nei-girao-ecommerce-previdencia-privada"].title}
+        description={PAGE_META["/projeto/nei-girao-ecommerce-previdencia-privada"].description}
         canonicalUrl={`${BASE_URL}/projeto/nei-girao-ecommerce-previdencia-privada`}
         ogType="article"
         keywords={['Previdência Privada', 'Icatu', 'ecommerce', 'Product Manager', 'fundos', 'Nei Girão']}

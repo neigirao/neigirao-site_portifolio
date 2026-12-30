@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { SEOHead } from '@/components/SEO/SEOHead';
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
@@ -29,8 +30,8 @@ export default function CaseMinhaOi() {
   return (
     <div className="case-page case-minha-oi">
       <SEOHead
-        title="Case: Minha Oi — digitalizar o atendimento e cortar 40% dos custos | Nei Girão"
-        description="Como liderei a digitalização do atendimento da Oi: app Minha Oi, Joice, WhatsApp, chat e redes sociais trabalhando como um só canal. −40% de custos operacionais e +10% de satisfação."
+        title={PAGE_META["/projeto/minha-oi-app-nei-girao"].title}
+        description={PAGE_META["/projeto/minha-oi-app-nei-girao"].description}
         canonicalUrl={`${BASE_URL}/projeto/minha-oi-app-nei-girao`}
         ogType="article"
         keywords={['Minha Oi', 'Oi', 'atendimento digital', 'transformação digital', 'Product Manager', 'Nei Girão']}

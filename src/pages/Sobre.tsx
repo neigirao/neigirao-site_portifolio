@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { SEOHead } from "@/components/SEO";
+import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { useExperiences, useSkills, useEducation } from "@/hooks/usePortfolioData";
 import { prefetchRoute } from "@/utils/prefetch";
@@ -39,8 +40,8 @@ export default function Sobre() {
   return (
     <div className="ed-root">
       <SEOHead
-        title="Sobre Nei Girão - Product Manager | Observabilidade"
-        description="Conheça Nei Girão: Product Manager com +15 anos liderando produtos digitais em Icatu Seguros, Oi, TIM e Globo. Expert em Dynatrace, Grafana e Azure Monitor."
+        title={PAGE_META["/sobre"].title}
+        description={PAGE_META["/sobre"].description}
         canonicalUrl={`${BASE_URL}/sobre`}
         ogType="profile"
         keywords={["Nei Girão", "Product Manager", "observabilidade", "Dynatrace", "Grafana", "Icatu", "TIM", "Oi", "Globo", "Rio de Janeiro"]}

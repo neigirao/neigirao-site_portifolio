@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useLabProjects } from "@/hooks/usePortfolioData";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
 import { SEOHead } from "@/components/SEO/SEOHead";
+import { PAGE_META } from "@/config/pageMeta";
 import { BASE_URL } from "@/config/constants";
 import { SafeHTMLLite as SafeHTML } from "@/components/sections/SafeHTMLLite";
 
@@ -16,7 +17,7 @@ export default function Lab() {
   return (
     <div className="ed-root">
       <SEOHead
-        title="Lab · Nei Girão"
+        title={PAGE_META["/lab"].title}
         description={lead}
         canonicalUrl={`${BASE_URL}/lab`}
       />
