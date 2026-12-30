@@ -38,8 +38,8 @@ export const PAGE_META = {
     ogType: "article",
   },
   "/projeto/ecommerce-seguro-de-vida-nei-girao": {
-    title: "Case: ecommerce de Seguro de Vida da Icatu — +15% de conversão online | Nei Girão",
-    description: "Como levei a venda de seguro de vida da Icatu para uma jornada 100% digital: discovery, decisões de produto, observabilidade e +15% de conversão online.",
+    title: "Case: ecommerce de Seguro de Vida da Icatu — +20% de conversão online | Nei Girão",
+    description: "Como levei a venda de seguro de vida da Icatu para uma jornada 100% digital: discovery, decisões de produto, observabilidade e +20% de conversão online.",
     ogType: "article",
   },
   "/lab/curso-google-analytics-alura": {

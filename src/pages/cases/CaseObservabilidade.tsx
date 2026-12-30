@@ -82,7 +82,7 @@ export default function CaseObservabilidade() {
             <p className="c-dek">Quando um produto digital cai, quem costuma avisar é o cliente. Este é o caso de como estruturei a área de Observabilidade da Icatu para inverter essa ordem.</p>
             <div className="c-facts">
               <div className="c-fact"><div className="k c-mono">Meu papel</div><div className="v">PM · Coordenador de TI</div></div>
-              <div className="c-fact"><div className="k c-mono">Time</div><div className="v">20 pessoas diretas</div></div>
+              <div className="c-fact"><div className="k c-mono">Time</div><div className="v">12 pessoas diretas</div></div>
               <div className="c-fact"><div className="k c-mono">Período</div><div className="v">2024 — hoje</div></div>
               <div className="c-fact"><div className="k c-mono">Resultado</div><div className="v">Indicador de disponibilidade</div></div>
             </div>
@@ -153,7 +153,7 @@ export default function CaseObservabilidade() {
 
             <section id="papel">
               <h2><span className="n">02 — Meu papel</span>Montar a área e dar dono à saúde dos produtos</h2>
-              <p>Desde 2024 sou Product Manager e Coordenador de TI de Observabilidade, Release e Delivery na Icatu Seguros. Lidero diretamente 20 pessoas.</p>
+              <p>Desde 2024 sou Product Manager e Coordenador de TI de Observabilidade, Release e Delivery na Icatu Seguros. Lidero diretamente 12 pessoas.</p>
               <p>Trabalho junto com marketing, arquitetura, infraestrutura e produtos para que observabilidade não seja um assunto só técnico, mas parte de como a empresa lança e opera seus produtos digitais.</p>
 
               <div className="c-flow" role="list" aria-label="Ciclo de entrega e observabilidade">

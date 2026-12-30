@@ -362,7 +362,7 @@ export function SiteSettingsManager() {
           </div>
           <div className="grid grid-cols-4 gap-3">
             <TextField k="essay_label_team" label="Label — Time" placeholder="Time" local={local} set={set} />
-            <TextField k="essay_team_direct" label="Diretos (nº)" placeholder="20" local={local} set={set} />
+            <TextField k="essay_team_direct" label="Diretos (nº)" placeholder="12" local={local} set={set} />
             <TextField k="essay_team_direct_label" label="Label diretos" placeholder="diretos" local={local} set={set} />
             <TextField k="essay_team_squads" label="Squads (nº)" placeholder="35" local={local} set={set} />
           </div>

@@ -46,7 +46,7 @@ Criados por Nei Girão como projetos pessoais, fora do trabalho.
 ## Experiência Profissional
 
 1. **Icatu Seguros** — PM / Coordenador de TI (2020–atual)
-   Responsável pelo ecommerce de Seguro de Vida e pela prática de observabilidade de TI. Lidera time de 20 diretos e 35 pessoas em squads.
+   Responsável pelo ecommerce de Seguro de Vida e pela prática de observabilidade de TI. Lidera time de 12 diretos e 35 pessoas em squads.
 
 2. **TIM Brasil** — Product Manager (anterior)
    Liderou evolução do app Meu TIM. Nota nas lojas de 1,5 para 4,5.
