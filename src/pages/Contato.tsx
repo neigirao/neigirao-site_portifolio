@@ -29,6 +29,7 @@ const contactSchema = {
 export default function Contato() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [sending, setSending] = useState(false);
+  const [trap, setTrap] = useState("");
   const [emailCopied, setEmailCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -52,8 +53,17 @@ export default function Contato() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+    if (!name || !email || !message) {
       toast.error("Preencha todos os campos obrigatórios");
+      return;
+    }
+    // Only bots fill the hidden field: answer as if sent and store nothing.
+    if (trap) {
+      toast.success("Mensagem enviada com sucesso! Retorno em breve.");
+      setFormData({ name: "", email: "", subject: "", message: "" });
       return;
     }
     if (!checkRateLimit()) {
@@ -64,9 +74,9 @@ export default function Contato() {
     try {
       const { supabase } = await import("@/integrations/supabase/client");
       const { error } = await supabase.from("contact_messages").insert({
-        name: formData.name,
-        email: formData.email,
-        message: formData.subject ? `[${formData.subject}] ${formData.message}` : formData.message,
+        name,
+        email,
+        message: formData.subject ? `[${formData.subject}] ${message}` : message,
       });
       if (error) throw error;
       toast.success("Mensagem enviada com sucesso! Retorno em breve.");
@@ -182,6 +192,10 @@ export default function Contato() {
               <div className="pp-section">
                 <h2>Envie uma mensagem</h2>
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                  <div aria-hidden="true" className="absolute -left-[9999px]">
+                    <label htmlFor="website">Não preencha</label>
+                    <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} />
+                  </div>
                   <div className="pp-field-row">
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       <label htmlFor="name" style={{ fontFamily: 'IBM Plex Mono, monospace', fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--ed-muted)' }}>
@@ -195,6 +209,7 @@ export default function Contato() {
                         onChange={e => setFormData(prev => ({ ...prev, name: e.target.value }))}
                         required
                         autoComplete="name"
+                        maxLength={100}
                         style={{
                           background: 'var(--ed-paper)', border: '1px solid var(--ed-line)',
                           borderRadius: 4, padding: '10px 14px',
@@ -217,6 +232,8 @@ export default function Contato() {
                         onChange={e => setFormData(prev => ({ ...prev, email: e.target.value }))}
                         required
                         autoComplete="email"
+                        maxLength={200}
+                        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
                         style={{
                           background: 'var(--ed-paper)', border: '1px solid var(--ed-line)',
                           borderRadius: 4, padding: '10px 14px',
@@ -239,6 +256,7 @@ export default function Contato() {
                       value={formData.subject}
                       onChange={e => setFormData(prev => ({ ...prev, subject: e.target.value }))}
                       autoComplete="off"
+                      maxLength={150}
                       style={{
                         background: 'var(--ed-paper)', border: '1px solid var(--ed-line)',
                         borderRadius: 4, padding: '10px 14px',
@@ -257,6 +275,7 @@ export default function Contato() {
                       id="message"
                       placeholder="Conte sobre o projeto, oportunidade ou como posso ajudar…"
                       rows={6}
+                      maxLength={4000}
                       value={formData.message}
                       onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
                       required
