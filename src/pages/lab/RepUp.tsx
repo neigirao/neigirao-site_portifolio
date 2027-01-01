@@ -6,6 +6,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { BASE_URL } from "@/config/constants";
 import "@/styles/cases.css";
+import { SiteMenu } from "@/components/SiteMenu";
 
 export function RepUp() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -187,6 +188,7 @@ export function RepUp() {
             >
               App Store
             </a>
+            <SiteMenu />
           </nav>
         </div>
       </header>

@@ -5,6 +5,7 @@ import { SEOHead } from "@/components/SEO/SEOHead";
 import { PAGE_META } from "@/config/pageMeta";
 import { BASE_URL } from "@/config/constants";
 import { SafeHTMLLite as SafeHTML } from "@/components/sections/SafeHTMLLite";
+import { SiteNav } from "@/components/SiteMenu";
 
 export default function Lab() {
   const { labProjects, isLoading } = useLabProjects();
@@ -27,11 +28,7 @@ export default function Lab() {
           <Link to="/" className="ed-mast-title">{brand}</Link>
           <span className="ed-mast-sub" style={{ color: "var(--ed-accent)" }}>Lab</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#contact">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       <main>

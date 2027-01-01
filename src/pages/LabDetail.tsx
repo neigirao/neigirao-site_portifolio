@@ -9,6 +9,7 @@ import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useEffect, useState } from 'react';
 import { buildSrcSet, GALLERY_SIZES } from '@/lib/imageSrcset';
+import { SiteNav } from "@/components/SiteMenu";
 
 function useLabDetail(slug: string) {
   return useQuery({
@@ -94,13 +95,7 @@ export default function LabDetail() {
           <Link to="/" className="ed-mast-title">{settings.site_name || 'Nei Girão'}</Link>
           <span className="ed-mast-sub" style={{ color: 'var(--ed-accent)' }}>Lab</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/lab">Lab</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#contact">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       <main>

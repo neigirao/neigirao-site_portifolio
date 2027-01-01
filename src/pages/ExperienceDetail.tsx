@@ -6,6 +6,7 @@ import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import { SafeHTML } from '@/components/admin/SafeHTML';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { SiteNav } from "@/components/SiteMenu";
 
 export default function ExperienceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -79,15 +80,7 @@ export default function ExperienceDetail() {
           <Link to="/" className="ed-mast-title">Nei Girão</Link>
           <span className="ed-mast-sub">Edição 2026 · Vol. XV</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#work">Experiência</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#projects">Projetos</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#contact">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       {/* BREADCRUMB */}

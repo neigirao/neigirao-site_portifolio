@@ -11,10 +11,16 @@ const DEFAULT_NAV = [
   { label: "Contato", href: "#contact" },
 ];
 
+// Pages the home menu only reaches on desktop through the footer.
+const EXTRA_MOBILE_NAV = [
+  { label: "Sobre", href: "/sobre" },
+  { label: "Artigos", href: "/artigos" },
+];
+
 export function MastheadSection() {
   const { settings } = useSiteSettings();
   const [menuOpen, setMenuOpen] = useState(false);
-  const cvUrl = settings.cv_file_url || "#";
+  const cvUrl = settings.cv_file_url || "/cv-nei-girao.pdf";
 
   const brand = settings.masthead_brand || "Nei Girão";
   const edition = settings.masthead_edition || "Edição 2026 · Vol. XV";
@@ -71,6 +77,9 @@ export function MastheadSection() {
             ) : (
               <a key={item.href + i} href={item.href}>{item.label?.trim() || `Ir para ${item.href}`}</a>
             )
+          ))}
+          {EXTRA_MOBILE_NAV.filter((extra) => !nav.some((item) => item.href === extra.href)).map((extra) => (
+            <Link key={extra.href} to={extra.href}>{extra.label}</Link>
           ))}
           <a className="ed-mast-cta" href={cvUrl} download aria-label={ctaLabel}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

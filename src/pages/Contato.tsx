@@ -5,6 +5,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from "@/components/SEO/BreadcrumbSchema";
 import { AUTHOR_EMAIL, AUTHOR_LINKEDIN, AUTHOR_WHATSAPP, BASE_URL } from "@/config/constants";
 import { toast } from "sonner";
+import { SiteNav } from "@/components/SiteMenu";
 
 const contactSchema = {
   "@context": "https://schema.org",
@@ -108,15 +109,7 @@ export default function Contato() {
           <Link to="/" className="ed-mast-title">Nei Girão</Link>
           <span className="ed-mast-sub">Edição 2026 · Vol. XV</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/sobre">Sobre</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#projects">Projetos</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/artigos">Artigos</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       {/* BREADCRUMB */}

@@ -9,6 +9,7 @@ import { useExperiencesForProject, useSkillsForProject } from '@/hooks/useRelate
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useEffect, useState } from 'react';
 import { buildSrcSet, GALLERY_SIZES } from '@/lib/imageSrcset';
+import { SiteNav } from "@/components/SiteMenu";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -79,15 +80,7 @@ export default function ProjectDetail() {
           <Link to="/" className="ed-mast-title">Nei Girão</Link>
           <span className="ed-mast-sub">Edição 2026 · Vol. XV</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#projects">Projetos</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#work">Experiência</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#contact">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       {/* BREADCRUMB */}
