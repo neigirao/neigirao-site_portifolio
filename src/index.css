@@ -242,6 +242,9 @@ All colors MUST be HSL.
   transition: background .15s; cursor: pointer;
 }
 .ed-mast-cta:hover { background: var(--ed-accent-dark); color: var(--ed-paper); }
+/* ".ed-root a" and the nav link colour would otherwise override text on red buttons */
+.ed-root a.ed-mast-cta, .ed-root a.ed-mast-cta:hover,
+.ed-root a.ed-btn-pri, .ed-root a.pp-btn-pri { color: var(--ed-paper); }
 .ed-mast-burger {
   display: none; align-items: center; justify-content: center;
   background: none; border: none; cursor: pointer;
@@ -702,7 +705,8 @@ All colors MUST be HSL.
   color: var(--ed-muted); position: sticky; top: 40px;
 }
 .pp-grid > * { min-width: 0; }
-.pp-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pp-field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.pp-field-row input { width: 100%; min-width: 0; }
 .pp-channel-row { display: grid; grid-template-columns: 160px 1fr 24px; gap: 24px; }
 .pp-side-block + .pp-side-block { margin-top: 40px; }
 .pp-side-head { color: var(--ed-accent); margin-bottom: 8px; }
@@ -862,4 +866,24 @@ All colors MUST be HSL.
   will-change: transform;
   backface-visibility: hidden;
   transform-style: preserve-3d;
+}
+
+/* Menu shared by inner pages */
+.site-menu-btn {
+  display: none; align-items: center; justify-content: center; flex: none;
+  width: 44px; height: 44px; margin: -8px -10px -8px 0;
+  background: none; border: 0; cursor: pointer; color: inherit;
+}
+.site-menu-panel {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 100;
+  display: none; flex-direction: column;
+  max-height: calc(100dvh - 80px); overflow-y: auto;
+  background: var(--ed-paper, var(--case-paper)); border-bottom: 2px solid currentColor;
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.site-menu-panel a { padding: 14px 24px; border-top: 1px solid rgba(128, 128, 128, .25); }
+@media (max-width: 900px) {
+  .site-menu-btn, .site-menu-panel { display: flex; }
+  .ed-mast-right.site-nav { display: none; }
 }

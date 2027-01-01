@@ -5,6 +5,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
+import { SiteMenu } from "@/components/SiteMenu";
 
 export function LendasDoFlu() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -138,6 +139,7 @@ export function LendasDoFlu() {
             <Link to="/#projects" className="lnk">Projetos</Link>
             <Link to="/lab" className="lnk">Lab</Link>
             <Link to="/#contact" className="lnk">Contato</Link>
+            <SiteMenu />
           </nav>
         </div>
       </header>

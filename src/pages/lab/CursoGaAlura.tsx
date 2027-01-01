@@ -5,6 +5,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
+import { SiteMenu } from "@/components/SiteMenu";
 
 export function CursoGaAlura() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -106,6 +107,7 @@ export function CursoGaAlura() {
             >
               Alura ↗
             </a>
+            <SiteMenu />
           </nav>
         </div>
       </header>

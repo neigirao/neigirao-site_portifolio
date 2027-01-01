@@ -131,7 +131,7 @@
 /* Body layout */
 .case-page .c-body {
   display: grid; grid-template-columns: 220px minmax(0, 1fr);
-  gap: 72px; padding: 80px 0;
+  gap: 72px; padding-block: 80px;
 }
 
 /* TOC */
@@ -216,6 +216,9 @@
   font-family: 'Fraunces', serif; font-size: 96px; line-height: .9;
   color: #E27464; letter-spacing: -.03em;
 }
+/* A whole word as the result does not fit beside the text: stack it */
+.case-page .c-result:has(.big.word) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.case-page .c-result .big.word { font-size: clamp(34px, 5.5vw, 72px); }
 .case-page .c-result .c-mono { color: #B5AE96; display: block; margin-bottom: 8px; }
 .case-page .c-result p { margin: 0; font-size: 19px; color: #E8E2D0; }
 
@@ -1123,7 +1126,7 @@
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .case-page .c-wrap { padding: 0 22px; }
-  .case-page .c-body { grid-template-columns: 1fr; gap: 0; padding: 48px 0; }
+  .case-page .c-body { grid-template-columns: 1fr; gap: 0; padding-block: 48px; }
   .case-page .c-toc { display: none; }
   .case-page .c-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case-page .c-fact:nth-child(3) { border-left: 0; padding-left: 0; }

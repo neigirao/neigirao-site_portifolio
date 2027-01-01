@@ -5,6 +5,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import '@/styles/cases.css';
+import { SiteMenu } from "@/components/SiteMenu";
 
 export default function CaseMinhaOi() {
   const progressRef = useRef<HTMLDivElement>(null);
@@ -64,6 +65,7 @@ export default function CaseMinhaOi() {
             <Link to="/#projects" className="lnk">Projetos</Link>
             <Link to="/#work" className="lnk">Experiência</Link>
             <Link to="/#contact" className="lnk">Contato</Link>
+            <SiteMenu />
           </nav>
         </div>
       </header>

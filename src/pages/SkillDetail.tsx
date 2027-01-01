@@ -7,6 +7,7 @@ import { BreadcrumbSchema } from '@/components/SEO/BreadcrumbSchema';
 import { BASE_URL } from '@/config/constants';
 import { OptimizedImage } from '@/components/ui/optimized-image';
 import SeeAlso from '@/components/SeeAlso';
+import { SiteNav } from "@/components/SiteMenu";
 
 const skillDescriptions: Record<string, string> = {
   'Dynatrace': 'Expertise em Dynatrace para Application Performance Monitoring (APM), monitoramento de infraestrutura e análise de experiência digital. Implementação de dashboards, alertas e otimização de performance.',
@@ -103,15 +104,7 @@ export default function SkillDetail() {
           <Link to="/" className="ed-mast-title">Nei Girão</Link>
           <span className="ed-mast-sub">Edição 2026 · Vol. XV</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#skills">Habilidades</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#projects">Projetos</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/contato">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       {/* BREADCRUMB */}

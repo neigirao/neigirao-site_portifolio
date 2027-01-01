@@ -6,6 +6,7 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BASE_URL } from '@/config/constants';
 import { OptimizedImage } from '@/components/ui/optimized-image';
 import { prefetchRoute } from '@/utils/prefetch';
+import { SiteNav } from "@/components/SiteMenu";
 
 export default function ArticlesListing() {
   const { articles, isLoading } = usePublishedArticles();
@@ -35,15 +36,7 @@ export default function ArticlesListing() {
           <Link to="/" className="ed-mast-title">Nei Girão</Link>
           <span className="ed-mast-sub">Edição 2026 · Vol. XV</span>
         </div>
-        <nav className="ed-mast-right">
-          <Link to="/">Início</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/sobre">Sobre</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/#projects">Projetos</Link>
-          <span className="ed-sep">·</span>
-          <Link to="/contato">Contato</Link>
-        </nav>
+        <SiteNav />
       </header>
 
       {/* BREADCRUMB */}
