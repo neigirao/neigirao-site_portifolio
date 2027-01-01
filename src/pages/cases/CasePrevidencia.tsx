@@ -88,13 +88,9 @@ export default function CasePrevidencia() {
               <div className="c-fact"><div className="k c-mono">Período</div><div className="v">2021 — 2024</div></div>
               <div className="c-fact"><div className="k c-mono">Resultado</div><div className="v big">+R$ 1 mi/mês</div></div>
             </div>
-            <figure className="c-shot">
-              <div className="c-frame">
-                <div className="chrome"><i /><i /><i /></div>
-                <img src="/assets/case-prev/fundos.png" alt="Vitrine de fundos de previdência da Icatu: fundos em destaque, filtros por risco e estratégia, termômetro de risco e tabela comparativa" loading="eager" />
-              </div>
-              <figcaption>A vitrine de fundos: destaques, filtros, termômetro de risco e uma tabela que compara taxa e rentabilidade. <a href="https://compraprevidencia.icatuseguros.com.br/home" target="_blank" rel="noopener noreferrer">Ver produto no ar ↗</a></figcaption>
-            </figure>
+            <p className="c-shot">
+              <a className="c-btn" href="https://compraprevidencia.icatuseguros.com.br/home" target="_blank" rel="noopener noreferrer">Ver produto no ar ↗</a>
+            </p>
           </header>
         </div>
 
@@ -235,7 +231,7 @@ export default function CasePrevidencia() {
 
       <footer className="c-foot">
         <div className="c-wrap">
-          <span>© Nei Girão · 2026</span>
+          <span>© Nei Girão · {new Date().getFullYear()}</span>
           <Link to="/">← Voltar ao site</Link>
         </div>
       </footer>

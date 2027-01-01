@@ -3,6 +3,7 @@ import { useExperiences, useSkills, useEducation, useProjects, useCertifications
 import { HomeSEOHead, DynamicSchema } from "@/components/SEO";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { MastheadSection, CoverSection } from "@/components/sections";
+import { LoadError } from "@/components/LoadError";
 
 // Lazy-load below-fold sections so their JS is deferred past first render
 const EssaySection = lazy(() => import("@/components/sections/EssaySection").then(m => ({ default: m.EssaySection })));
@@ -17,11 +18,18 @@ const FooterEditorialSection = lazy(() => import("@/components/sections/FooterEd
 
 const Index = () => {
   // Fetch all data eagerly so it's ready when lazy sections render
-  const { experiences, isLoading: loadingExperiences } = useExperiences();
-  const { skills, isLoading: loadingSkills } = useSkills();
-  const { education, isLoading: loadingEducation } = useEducation();
-  const { projects, isLoading: loadingProjects } = useProjects();
-  const { certifications, isLoading: loadingCerts } = useCertifications();
+  const { experiences, isLoading: loadingExperiences, error: errExperiences } = useExperiences();
+  const { skills, isLoading: loadingSkills, error: errSkills } = useSkills();
+  const { education, isLoading: loadingEducation, error: errEducation } = useEducation();
+  const { projects, isLoading: loadingProjects, error: errProjects } = useProjects();
+  const { certifications, isLoading: loadingCerts, error: errCerts } = useCertifications();
+
+  // A failed section is left out instead of showing a title with nothing under it.
+  const failedExperiences = !!errExperiences && experiences.length === 0;
+  const failedProjects = !!errProjects && projects.length === 0;
+  const failedSkills = !!errSkills && skills.length === 0;
+  const failedCredentials = !!(errEducation || errCerts) && education.length === 0 && certifications.length === 0;
+  const anyFailed = failedExperiences || failedProjects || failedSkills || failedCredentials;
 
   return (
     <>
@@ -44,25 +52,36 @@ const Index = () => {
           <Suspense fallback={null}>
             <ErrorBoundary><EssaySection /></ErrorBoundary>
             <ErrorBoundary><PullQuoteSection /></ErrorBoundary>
-            <ErrorBoundary>
-              <WorkSection experiences={experiences} isLoading={loadingExperiences} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <CasesSection experiences={experiences} isLoading={loadingExperiences} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <ProjectsEditorialSection projects={projects} isLoading={loadingProjects} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <StackSection skills={skills} isLoading={loadingSkills} />
-            </ErrorBoundary>
-            <ErrorBoundary>
-              <CredentialsSection
-                education={education}
-                certifications={certifications}
-                isLoading={loadingEducation || loadingCerts}
-              />
-            </ErrorBoundary>
+            {!failedExperiences && (
+              <ErrorBoundary>
+                <WorkSection experiences={experiences} isLoading={loadingExperiences} />
+              </ErrorBoundary>
+            )}
+            {!failedExperiences && (
+              <ErrorBoundary>
+                <CasesSection experiences={experiences} isLoading={loadingExperiences} />
+              </ErrorBoundary>
+            )}
+            {!failedProjects && (
+              <ErrorBoundary>
+                <ProjectsEditorialSection projects={projects} isLoading={loadingProjects} />
+              </ErrorBoundary>
+            )}
+            {!failedSkills && (
+              <ErrorBoundary>
+                <StackSection skills={skills} isLoading={loadingSkills} />
+              </ErrorBoundary>
+            )}
+            {!failedCredentials && (
+              <ErrorBoundary>
+                <CredentialsSection
+                  education={education}
+                  certifications={certifications}
+                  isLoading={loadingEducation || loadingCerts}
+                />
+              </ErrorBoundary>
+            )}
+            {anyFailed && <LoadError />}
             <ErrorBoundary><ContactEditorialSection /></ErrorBoundary>
           </Suspense>
         </main>

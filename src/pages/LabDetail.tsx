@@ -10,6 +10,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useEffect, useState } from 'react';
 import { buildSrcSet, GALLERY_SIZES } from '@/lib/imageSrcset';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 function useLabDetail(slug: string) {
   return useQuery({
@@ -55,7 +56,9 @@ export default function LabDetail() {
     );
   }
 
-  if (error || !project) {
+  if (error) return <LoadError full />;
+
+  if (!project) {
     return (
       <div className="ed-root" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 24 }}>
         <p style={{ fontFamily: 'Fraunces, serif', fontSize: 32, fontStyle: 'italic' }}>Projeto não encontrado</p>
@@ -212,7 +215,7 @@ export default function LabDetail() {
       </main>
 
       <footer className="ed-foot" style={{ background: 'var(--ed-fg)', color: '#9B937B' }}>
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#9B937B', textDecoration: 'none' }}>← Voltar ao portfólio</Link>
         </div>

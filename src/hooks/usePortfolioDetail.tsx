@@ -13,6 +13,8 @@ export function generateSlug(text: string): string {
     .trim();
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // Types
 interface Experience {
   id: string;
@@ -69,7 +71,7 @@ export function useExperienceDetail(slugOrId: string) {
         .maybeSingle();
 
       // If not found by slug, try by id
-      if (!data && !error) {
+      if (!data && !error && UUID.test(slugOrId)) {
         const result = await supabase
           .from('experiences')
           .select('*')
@@ -98,7 +100,7 @@ export function useProjectDetail(slugOrId: string) {
         .eq('slug', slugOrId)
         .maybeSingle();
 
-      if (!data && !error) {
+      if (!data && !error && UUID.test(slugOrId)) {
         const result = await supabase
           .from('projects')
           .select('*')
@@ -127,7 +129,7 @@ export function useSkillDetail(slugOrId: string) {
         .eq('slug', slugOrId)
         .maybeSingle();
 
-      if (!data && !error) {
+      if (!data && !error && UUID.test(slugOrId)) {
         const result = await supabase
           .from('skills')
           .select('*')

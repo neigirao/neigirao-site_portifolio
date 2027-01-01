@@ -31,14 +31,6 @@ export default function Contato() {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [sending, setSending] = useState(false);
   const [trap, setTrap] = useState("");
-  const [emailCopied, setEmailCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(AUTHOR_EMAIL);
-    setEmailCopied(true);
-    toast.success("Email copiado!");
-    setTimeout(() => setEmailCopied(false), 2000);
-  };
 
   const checkRateLimit = (): boolean => {
     const key = "contact_form_timestamps";
@@ -90,7 +82,7 @@ export default function Contato() {
   };
 
   return (
-    <div className="ed-root">
+    <div className="ed-root pp-contact-page">
       <SEOHead
         title={PAGE_META["/contato"].title}
         description={PAGE_META["/contato"].description}
@@ -137,21 +129,9 @@ export default function Contato() {
       {/* BODY */}
       <section className="pp-body">
         <div className="ed-container">
-          <div className="pp-grid">
+          <div className="pp-grid pp-contact">
             {/* SIDEBAR */}
             <aside className="pp-side">
-              <div className="pp-side-block">
-                <div className="pp-side-head">Canais</div>
-                <a href={`mailto:${AUTHOR_EMAIL}`} className="pp-ext-link" style={{ display: 'block', marginBottom: 8 }}>
-                  Email ↗
-                </a>
-                <a href={AUTHOR_WHATSAPP} target="_blank" rel="noopener noreferrer" className="pp-ext-link" style={{ display: 'block', marginBottom: 8 }}>
-                  WhatsApp ↗
-                </a>
-                <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer" className="pp-ext-link" style={{ display: 'block' }}>
-                  LinkedIn ↗
-                </a>
-              </div>
 
               <div className="pp-side-block">
                 <div className="pp-side-head">Posso ajudar com</div>
@@ -167,17 +147,6 @@ export default function Contato() {
                 ))}
               </div>
 
-              <div className="pp-side-block">
-                <div className="pp-side-head">Email</div>
-                <button
-                  onClick={handleCopyEmail}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, textAlign: 'left' }}
-                >
-                  <span className="pp-ext-link" style={{ display: 'block' }}>
-                    {emailCopied ? '✓ Copiado!' : `${AUTHOR_EMAIL} ⧉`}
-                  </span>
-                </button>
-              </div>
             </aside>
 
             {/* MAIN: FORM */}
@@ -347,7 +316,7 @@ export default function Contato() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>

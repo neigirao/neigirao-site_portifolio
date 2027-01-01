@@ -6,9 +6,10 @@ import { PAGE_META } from "@/config/pageMeta";
 import { BASE_URL } from "@/config/constants";
 import { SafeHTMLLite as SafeHTML } from "@/components/sections/SafeHTMLLite";
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 export default function Lab() {
-  const { labProjects, isLoading } = useLabProjects();
+  const { labProjects, isLoading, error } = useLabProjects();
   const { settings } = useSiteSettings();
 
   const titleHtml = settings.lab_title_html || "Estudos <em>fora</em> do trabalho.";
@@ -44,6 +45,8 @@ export default function Lab() {
 
             {isLoading ? (
               <div style={{ height: 200 }} />
+            ) : error && labProjects.length === 0 ? (
+              <LoadError />
             ) : labProjects.length === 0 ? (
               <p style={{ color: "var(--ed-muted)", textAlign: "center", padding: "4rem 0" }}>
                 Nenhum projeto publicado ainda.
@@ -90,7 +93,7 @@ export default function Lab() {
       </main>
 
       <footer className="ed-foot" style={{ background: "var(--ed-fg)", color: "#9B937B" }}>
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: "#9B937B", textDecoration: "none" }}>← Voltar ao portfólio</Link>
         </div>

@@ -7,6 +7,7 @@ import { BASE_URL } from '@/config/constants';
 import { SafeHTML } from '@/components/admin/SafeHTML';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 export default function ExperienceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -29,7 +30,9 @@ export default function ExperienceDetail() {
     );
   }
 
-  if (error || !experience) {
+  if (error) return <LoadError full />;
+
+  if (!experience) {
     return (
       <div className="ed-root" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 24 }}>
         <p style={{ fontFamily: 'Fraunces, serif', fontSize: 32, fontStyle: 'italic' }}>Experiência não encontrada</p>
@@ -222,7 +225,7 @@ export default function ExperienceDetail() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>
