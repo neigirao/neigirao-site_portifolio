@@ -244,7 +244,7 @@ export default function Sobre() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>

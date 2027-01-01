@@ -7,9 +7,10 @@ import { BASE_URL } from '@/config/constants';
 import { OptimizedImage } from '@/components/ui/optimized-image';
 import { prefetchRoute } from '@/utils/prefetch';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 export default function ArticlesListing() {
-  const { articles, isLoading } = usePublishedArticles();
+  const { articles, isLoading, error } = usePublishedArticles();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -98,6 +99,8 @@ export default function ArticlesListing() {
                 </div>
               ))}
             </div>
+          ) : error && articles.length === 0 ? (
+            <LoadError />
           ) : filtered.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '80px 0' }}>
               <p style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontSize: 24, color: 'var(--ed-muted)', marginBottom: 24 }}>
@@ -194,7 +197,7 @@ export default function ArticlesListing() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>

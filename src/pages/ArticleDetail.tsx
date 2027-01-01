@@ -9,6 +9,7 @@ import { OptimizedImage } from '@/components/ui/optimized-image';
 import { Helmet } from 'react-helmet-async';
 import { BackToTop } from '@/components/BackToTop';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 function RelatedArticles({ currentArticle }: { currentArticle: DbArticle }) {
   const { articles: allArticles } = usePublishedArticles();
@@ -65,7 +66,9 @@ export default function ArticleDetail() {
     );
   }
 
-  if (error || !article) {
+  if (error) return <LoadError full />;
+
+  if (!article) {
     return (
       <div className="ed-root" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 24 }}>
         <p style={{ fontFamily: 'Fraunces, serif', fontSize: 32, fontStyle: 'italic' }}>Artigo não encontrado</p>
@@ -261,7 +264,7 @@ export default function ArticleDetail() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/artigos" style={{ color: '#E27464' }}>← Voltar aos artigos</Link>
         </div>

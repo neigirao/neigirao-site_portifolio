@@ -313,7 +313,7 @@ export function CursoGaAlura() {
 
       <footer className="c-foot c-mono">
         <div className="c-wrap">
-          <span>© Nei Girão · 2026</span>
+          <span>© Nei Girão · {new Date().getFullYear()}</span>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>
       </footer>

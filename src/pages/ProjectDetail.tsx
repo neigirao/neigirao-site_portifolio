@@ -10,6 +10,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { useEffect, useState } from 'react';
 import { buildSrcSet, GALLERY_SIZES } from '@/lib/imageSrcset';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -32,7 +33,9 @@ export default function ProjectDetail() {
     );
   }
 
-  if (error || !project) {
+  if (error) return <LoadError full />;
+
+  if (!project) {
     return (
       <div className="ed-root" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 24 }}>
         <p style={{ fontFamily: 'Fraunces, serif', fontSize: 32, fontStyle: 'italic' }}>Projeto não encontrado</p>
@@ -292,7 +295,7 @@ export default function ProjectDetail() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>

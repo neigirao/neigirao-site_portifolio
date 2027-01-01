@@ -4,7 +4,7 @@ import { useSiteSettings } from "@/hooks/useSiteSettings";
 export function FooterEditorialSection() {
   const { settings } = useSiteSettings();
   const left = settings.footer_ed_left || `© Nei Girão · ${new Date().getFullYear()}`;
-  const right = settings.footer_ed_right || "Direction C · Editorial";
+  const right = settings.footer_ed_right;
 
   return (
     <footer className="ed-foot">
@@ -12,7 +12,7 @@ export function FooterEditorialSection() {
       <nav aria-label="Rodapé">
         <Link to="/sobre">Sobre</Link> · <Link to="/artigos">Artigos</Link>
       </nav>
-      <div>{right}</div>
+      {right && <div>{right}</div>}
     </footer>
   );
 }

@@ -8,6 +8,7 @@ import { BASE_URL } from '@/config/constants';
 import { OptimizedImage } from '@/components/ui/optimized-image';
 import SeeAlso from '@/components/SeeAlso';
 import { SiteNav } from "@/components/SiteMenu";
+import { LoadError } from "@/components/LoadError";
 
 const skillDescriptions: Record<string, string> = {
   'Dynatrace': 'Expertise em Dynatrace para Application Performance Monitoring (APM), monitoramento de infraestrutura e análise de experiência digital. Implementação de dashboards, alertas e otimização de performance.',
@@ -48,7 +49,9 @@ export default function SkillDetail() {
     );
   }
 
-  if (error || !skill) {
+  if (error) return <LoadError full />;
+
+  if (!skill) {
     return (
       <div className="ed-root" style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 24 }}>
         <p style={{ fontFamily: 'Fraunces, serif', fontSize: 32, fontStyle: 'italic' }}>Habilidade não encontrada</p>
@@ -248,7 +251,7 @@ export default function SkillDetail() {
 
       {/* FOOTER */}
       <footer className="pp-foot">
-        <div>© Nei Girão · 2026</div>
+        <div>© Nei Girão · {new Date().getFullYear()}</div>
         <div>
           <Link to="/" style={{ color: '#E27464' }}>← Voltar ao site</Link>
         </div>

@@ -238,7 +238,7 @@ export default function CaseSeguroVida() {
 
       <footer className="c-foot">
         <div className="c-wrap">
-          <span>© Nei Girão · 2026</span>
+          <span>© Nei Girão · {new Date().getFullYear()}</span>
           <Link to="/">← Voltar ao site</Link>
         </div>
       </footer>

@@ -336,29 +336,3 @@ export function useLabProjects() {
   });
   return { labProjects: data || [], isLoading, error: error?.message || null };
 }
-
-// Prefetch function for critical data
-export async function prefetchPortfolioData(queryClient: import('@tanstack/react-query').QueryClient) {
-  await Promise.all([
-    queryClient.prefetchQuery({
-      queryKey: ['experiences'],
-      queryFn: async () => {
-        const { data } = await supabase
-          .from('experiences')
-          .select('*')
-          .order('order_index', { ascending: true });
-        return data as DbExperience[];
-      },
-    }),
-    queryClient.prefetchQuery({
-      queryKey: ['skills'],
-      queryFn: async () => {
-        const { data } = await supabase
-          .from('skills')
-          .select('*')
-          .order('order_index', { ascending: true });
-        return data as DbSkill[];
-      },
-    }),
-  ]);
-}

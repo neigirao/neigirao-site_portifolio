@@ -887,3 +887,43 @@ All colors MUST be HSL.
   .site-menu-btn, .site-menu-panel { display: flex; }
   .ed-mast-right.site-nav { display: none; }
 }
+
+.load-error { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 24px; text-align: center; }
+.load-error-full { min-height: 100vh; justify-content: center; }
+
+/* Phones: headline on its own line and the buttons near the top */
+@media (max-width: 768px) {
+  .ed-cover { padding: 24px 0 40px; }
+  .ed-cover-issue { margin-bottom: 16px; }
+  .ed-name { font-size: clamp(52px, 16vw, 72px); }
+  .ed-profile-descriptor { font-size: 18px; margin-top: 12px; }
+  .ed-deck-line { flex-wrap: wrap; gap: 12px 40px; padding: 16px 0; margin-top: 16px; }
+  .ed-deck-line .role { order: -1; flex: 0 0 100%; font-size: 21px; line-height: 1.35; }
+  .ed-cover-cta { margin-top: 20px; padding-top: 0; border-top: 0; }
+  .ed-cover-cta .group { order: -1; }
+}
+
+@media (max-width: 800px) {
+  .pp-contact > .pp-side { order: 2; }
+}
+
+/* Touch screens: taller links and no text below 12px */
+@media (max-width: 900px) {
+  .pp-crumb a, .c-crumb a, .pp-ext-link, .ed-foot a, .pp-foot a, .c-foot a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  .ed-root .ed-mono, .ed-mast-sub, .ed-deck-line .stat, .ed-root .ed-btn, .ed-root .pp-btn,
+  .case-page .c-mono, .case-page .c-btn, .case-page .c-btn.sm, .pp-side-head, .pp-crumb, .ed-foot {
+    font-size: 12px;
+  }
+}
+
+.ed-mast-title { white-space: nowrap; }
+@media (max-width: 480px) {
+  .ed-mast-sub:not([style]) { display: none; } /* keeps the "Lab" marker */
+}
+@media (max-width: 800px) {
+  .pp-contact-page .pp-hero { padding: 0 0 8px; }
+  .pp-contact-page .pp-hero .pp-brand-row { display: none; }
+  .pp-contact-page .pp-body { padding-top: 16px; }
+}
